@@ -1,27 +1,34 @@
-# apps/dify/values.yaml
 global:
+  edition: "COMMUNITY"
   host: "dify.local"
   port: "80"
 
 image:
   tag: "1.20.0"
 
-# Configure vector database (pgvector)
 postgresql:
   enabled: true
+  architecture: standalone
+
+redis:
+  enabled: true
+  architecture: standalone
 
 weaviate:
   enabled: false
 
-# Expose Dify UI and API (use ClusterIP + Ingress, or NodePort/LoadBalancer locally)
+api:
+  persistence:
+    persistentVolumeClaim:
+      accessModes: ReadWriteOnce
+
+pluginDaemon:
+  persistence:
+    persistentVolumeClaim:
+      accessModes: ReadWriteOnce
+
 service:
   type: ClusterIP
 
 ingress:
-  enabled: true
-  className: nginx
-  hosts:
-    - host: dify.local
-      paths:
-        - path: /
-          pathType: Prefix
+  enabled: false
