@@ -1,0 +1,27 @@
+# apps/dify/values.yaml
+global:
+  host: "dify.local"
+  port: "80"
+
+image:
+  tag: "1.20.0"
+
+# Configure vector database (pgvector)
+postgresql:
+  enabled: true
+
+weaviate:
+  enabled: false
+
+# Expose Dify UI and API (use ClusterIP + Ingress, or NodePort/LoadBalancer locally)
+service:
+  type: ClusterIP
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: dify.local
+      paths:
+        - path: /
+          pathType: Prefix
