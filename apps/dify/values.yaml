@@ -23,6 +23,10 @@ api:
       accessModes: ReadWriteOnce
 
 pluginDaemon:
+  image:
+    repository: langgenius/dify-plugin-daemon
+    tag: "0.6.15-local"
+    pullPolicy: IfNotPresent
   persistence:
     persistentVolumeClaim:
       accessModes: ReadWriteOnce
