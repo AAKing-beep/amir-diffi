@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dify
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://borispolonsky.github.io/dify-helm
+      chart: dify
+      targetRevision: 0.41.0
+      helm:
+        releaseName: dify
+        valueFiles:
+          - $values/apps/dify/values.yaml
+    - repoURL: https://github.com/AAKing-beep/amir-diffi.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dify
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
